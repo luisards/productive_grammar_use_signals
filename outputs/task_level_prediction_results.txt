@@ -1,0 +1,310 @@
+======================================================================
+  TASK-LEVEL EVIDENCE ENCODING ANALYSIS
+  Primary analysis: predicting independent production per task
+======================================================================
+
+Learners: 20
+Total learner turns (across all tasks): 2409
+Prediction observations (learner × task, tasks 2–20): 380
+
+Outcome: independent target production during task
+  y = 1 (independent production): 259 (68.2%)
+  y = 0 (no independent production): 121 (31.8%)
+
+Evidence type distribution (all turns):
+  independent_sustained       343  (14.2%)
+  independent_initiated       277  (11.5%)
+  scaffolded                  218  (9.0%)
+  engaged_nontarget           772  (32.0%)
+  avoidance                   799  (33.2%)
+  TOTAL                      2409
+
+Independent production rate by task position:
+  Task  2 (PC) [PROBE]: 95.0% (n=20)
+  Task  3 (PP): 45.0% (n=20)
+  Task  4 (PC): 70.0% (n=20)
+  Task  5 (PP): 50.0% (n=20)
+  Task  6 (PC): 80.0% (n=20)
+  Task  7 (PP): 65.0% (n=20)
+  Task  8 (PC): 70.0% (n=20)
+  Task  9 (PP): 65.0% (n=20)
+  Task 10 (PC): 85.0% (n=20)
+  Task 11 (PP): 30.0% (n=20)
+  Task 12 (PC): 65.0% (n=20)
+  Task 13 (PP): 75.0% (n=20)
+  Task 14 (PC): 70.0% (n=20)
+  Task 15 (PP): 45.0% (n=20)
+  Task 16 (PC): 85.0% (n=20)
+  Task 17 (PP): 85.0% (n=20)
+  Task 18 (PC): 55.0% (n=20)
+  Task 19 (PP) [PROBE]: 70.0% (n=20)
+  Task 20 (PC) [PROBE]: 90.0% (n=20)
+
+======================================================================
+  ANALYSIS A: TASK-LEVEL MODEL COMPARISON (LOUO-CV)
+======================================================================
+
+  Decay parameter λ = 0.85
+  Reference category: avoidance (dropped from typed models)
+  Regularization: L2, C = 1.0
+  Outcome: independent production (not via scaffold)
+
+  Model                            AUC     Acc    BAcc  LogLoss   k
+  -----------------------------------------------------------------
+  M0: Intercept only           0.500  0.682  0.500   0.6257   0
+  M1: Binary cumulative        0.746  0.671  0.523   0.5476   1
+  M2: Binary recency           0.741  0.703  0.608   0.5409   1
+  M3: Typed cumulative         0.736  0.682  0.500   0.5685   4
+  M4: Typed recency            0.732  0.682  0.500   0.5547   4
+  M5: Typed cum. + breadth     0.749  0.689  0.576   0.5466   5
+  M6: Typed rec. + breadth     0.751  0.705  0.608   0.5375   5
+
+======================================================================
+  COEFFICIENT ESTIMATES (FULL SAMPLE)
+======================================================================
+  Reference category: avoidance
+  All coefficients relative to a history of avoidance.
+
+  --- M1: Binary cumulative ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    C_k                               +3.712    40.92
+    (intercept)                       -0.323
+
+  --- M2: Binary recency ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    R_k                               +3.300    27.10
+    (intercept)                       -0.235
+
+  --- M3: Typed cumulative ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    E_cum_scaffolded                  +2.912    18.40
+    E_cum_independent_sustained       +2.853    17.33
+    E_cum_independent_initiated       +1.434     4.19
+    E_cum_engaged_nontarget           +0.213     1.24
+    (intercept)                       -0.041
+
+  --- M4: Typed recency ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    E_rw_scaffolded                   +2.978    19.65
+    E_rw_independent_sustained        +2.739    15.47
+    E_rw_independent_initiated        +1.166     3.21
+    E_rw_engaged_nontarget            +0.157     1.17
+    (intercept)                       -0.021
+
+  --- M5: Typed cum. + breadth ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    E_cum_independent_sustained       +1.708     5.52
+    E_cum_scaffolded                  +1.304     3.68
+    E_cum_engaged_nontarget           +1.228     3.41
+    E_cum_independent_initiated       +0.605     1.83
+    breadth                           +0.084     1.09
+    (intercept)                       -1.021
+
+  --- M6: Typed rec. + breadth ---
+  Feature                                  β       OR
+  -----------------------------------------------------
+    E_rw_scaffolded                   +2.032     7.63
+    E_rw_independent_sustained        +1.820     6.17
+    E_rw_engaged_nontarget            +0.457     1.58
+    E_rw_independent_initiated        +0.433     1.54
+    breadth                           +0.071     1.07
+    (intercept)                       -0.665
+
+======================================================================
+  EVIDENCE HIERARCHY
+======================================================================
+
+  --- M4: Typed recency (AUC = 0.732) ---
+
+  Rank  Feature                             β       OR  Interpretation
+  ----------------------------------------------------------------------------------
+    1.  scaffolded                     +2.978    19.65  Target production via recast or tip
+    2.  independent_sustained          +2.739    15.47  Continuation of prior target use
+    3.  independent_initiated          +1.166     3.21  Spontaneous target / self-repair
+    4.  engaged_nontarget              +0.157     1.17  Substantive response without target
+  ref.  avoidance                       0.000     1.00  Minimal / off-target response
+
+  --- M6: Typed rec. + breadth (AUC = 0.751) ---
+
+  Rank  Feature                             β       OR  Interpretation
+  ----------------------------------------------------------------------------------
+    1.  scaffolded                     +2.032     7.63  Target production via recast or tip
+    2.  independent_sustained          +1.820     6.17  Continuation of prior target use
+    3.  engaged_nontarget              +0.457     1.58  Substantive response without target
+    4.  independent_initiated          +0.433     1.54  Spontaneous target / self-repair
+    5.  breadth                        +0.071     1.07  Unique verb forms in target constr.
+  ref.  avoidance                       0.000     1.00  Minimal / off-target response
+
+======================================================================
+  KEY COMPARISONS — ADDRESSING RESEARCH SUB-QUESTIONS
+======================================================================
+
+  Model                            AUC   Δ vs M0   Δ vs w/o breadth
+  -----------------------------------------------------------------
+  M0: Intercept only           0.500            —                  —
+  M1: Binary cumulative        0.746    +0.246                  —
+  M2: Binary recency           0.741    +0.241                  —
+  M3: Typed cumulative         0.736    +0.236                  —
+  M4: Typed recency            0.732    +0.232                  —
+  M5: Typed cum. + breadth     0.749    +0.249            +0.013
+  M6: Typed rec. + breadth     0.751    +0.251            +0.019
+
+  --- Sub-question mapping ---
+
+  Q2. Independent vs. scaffolded weight:
+    M3: Typed cumulative: avg(independent) β = +2.143, scaffolded β = +2.912, ratio = 0.74x
+    M4: Typed recency: avg(independent) β = +1.952, scaffolded β = +2.978, ratio = 0.66x
+
+  Q3. Non-target evidence — negative or neutral?
+    M3: Typed cumulative: engaged_nontarget β = +0.213 → positive (relative to avoidance reference)
+    M4: Typed recency: engaged_nontarget β = +0.157 → positive (relative to avoidance reference)
+
+  Q4. Breadth contribution:
+    Cumulative typed → + breadth: ΔAUC = +0.0126 (improves)
+    Recency typed   → + breadth: ΔAUC = +0.0190 (improves)
+    M5 breadth β = +0.0838
+    M6 breadth β = +0.0710
+
+  Binary vs. Typed prediction equivalence:
+    Binary → Typed (cumulative): ΔAUC = -0.0100
+    Binary → Typed (recency):    ΔAUC = -0.0089
+    Cumulative → Recency (binary): ΔAUC = -0.0055
+    Cumulative → Recency (typed):  ΔAUC = -0.0044
+
+======================================================================
+  LAMBDA SENSITIVITY CHECK
+======================================================================
+
+  Half-life in turns: -1/log2(λ)
+
+       λ  half-life   AUC(M2)   AUC(M4)   AUC(M6)
+  ------------------------------------------------
+    0.75       2.4     0.715     0.717     0.744
+    0.80       3.1     0.727     0.722     0.748
+    0.85       4.3     0.741     0.732     0.751
+    0.90       6.6     0.755     0.741     0.752
+    0.95      13.5     0.762     0.748     0.753
+
+======================================================================
+  PER-USER PREDICTION QUALITY (M6: Typed rec. + breadth)
+======================================================================
+
+    User     AUC     Acc    BAcc     n    Base
+  ------------------------------------------
+       4  0.631  0.684  0.601    19  0.632
+       9  0.409  0.474  0.460    19  0.579
+      10  0.667  0.895  0.472    19  0.947
+      13  0.300  0.737  0.467    19  0.789
+      14  0.371  0.316  0.407    19  0.737
+      17  0.398  0.368  0.438    19  0.579
+      18  0.536  0.526  0.565    19  0.632
+      19  0.267  0.474  0.450    19  0.526
+      21  0.067  0.684  0.433    19  0.789
+      22  0.550  0.737  0.467    19  0.789
+      23  0.471  0.842  0.471    19  0.895
+      25    N/A  0.895  0.895    19  1.000
+      28  0.568  0.474  0.494    19  0.579
+      32  0.550  0.789  0.500    19  0.789
+      34  0.294  0.842  0.471    19  0.895
+      38  0.818  0.842  0.864    19  0.579
+      68    N/A  1.000  1.000    19  1.000
+      69  0.471  0.842  0.471    19  0.895
+      78  0.600  0.737  0.467    19  0.789
+      95    N/A  0.947  0.947    19  1.000
+
+  Per-user AUC: M = 0.469, SD = 0.174, range = [0.067, 0.818]
+
+======================================================================
+  ANALYSIS B: PROBE TASK PREDICTION (VALIDATION)
+======================================================================
+
+  Unit: learner × construction (20 × 2 = 40)
+  Outcome: independent target use on post-probe task
+  Features: treatment-phase evidence profile (tasks 3–18)
+  Method: single-feature AUCs and correlations
+
+  Observations: 40
+  Post-probe independent production rate: 80.0%
+  Pre-probe independent production rate:  62.5%
+  Post > Pre: 11 learner×construction pairs
+
+  --- Single-Feature AUCs for Post-Probe Independent Production ---
+
+  Feature                            AUC       ρ    p(ρ)
+  -------------------------------------------------------
+  Binary target rate               0.959 +0.637  0.000 ***
+  Independent rate (combined)      0.939 +0.610  0.000 ***
+  Independent sustained            0.877 +0.525  0.001 ***
+  Independent initiated            0.957 +0.638  0.000 ***
+  Scaffolded rate                  0.893 +0.547  0.000 ***
+  Engaged non-target rate          0.510 +0.014  0.934 
+  Avoidance rate                   0.049 -0.627  0.000 ***
+  Breadth (unique verbs)           0.979 +0.665  0.000 ***
+
+  --- Binary vs. Typed Encoding Head-to-Head ---
+
+  Binary (target rate):     AUC = 0.959, ρ = +0.637 (p=0.000)
+  Independent (combined):   AUC = 0.939, ρ = +0.610 (p=0.000)
+  Scaffolded:               ρ = +0.547 (p=0.000)
+  Avoidance:                ρ = -0.627 (p=0.000)
+  Breadth:                  ρ = +0.665 (p=0.000)
+
+  Verdict: equivalent (ΔAUC = -0.020)
+
+  --- Per-Construction Results ---
+
+  PP (n=20):
+    Post-probe independent production: 70.0%
+    Pre-probe independent production:  30.0%
+    Binary target rate          : ρ = +0.720 (p=0.000) ***
+    Independent rate (combined) : ρ = +0.673 (p=0.001) ***
+    Independent sustained       : ρ = +0.638 (p=0.002) ***
+  PC (n=20):
+    Post-probe independent production: 90.0%
+    Pre-probe independent production:  95.0%
+    Binary target rate          : ρ = +0.524 (p=0.018) **
+    Independent rate (combined) : ρ = +0.521 (p=0.018) **
+    Independent sustained       : ρ = +0.494 (p=0.027) **
+
+======================================================================
+  SUMMARY: HOW EACH QUESTION IS ANSWERED
+======================================================================
+
+Q2. Independent vs. scaffolded weight
+     Source: Analysis A coefficients
+     M4: avg independent β = +1.952, scaffolded β = +2.978
+     Independent evidence is 0.7× the weight of scaffolded for predicting future independent production
+
+Q3. Non-target: negative or neutral?
+     Source: Analysis A coefficients
+     engaged_nontarget β = +0.157 → positive evidence (better than avoidance reference = 0)
+
+Q4. Breadth contribution
+     Source: Analysis A (M5/M6 vs M3/M4) and Analysis B (breadth as single predictor)
+     Task-level ΔAUC for breadth: +0.0126 (cum.), +0.0190 (rec.)
+     Probe-level: breadth ρ = +0.665 (p=0.000)
+
+Q6. Probe prediction
+     Source: Analysis B directly
+     Binary encoding AUC = 0.959
+     Independent rate AUC = 0.939
+     Encoding comparison: equivalent
+
+Q1. Realization → schema
+     Partially via breadth; fully needs different task design
+     Breadth tracks verb diversity within construction type
+
+Q5. Cross-context realization
+     Acknowledged as future work — task structure constrains verb choice
+
+======================================================================
+  GENERATING FIGURES
+======================================================================
+  Saved: task_fig1_model_comparison.png
+  Saved: task_fig2_per_user_auc.png
+  Saved: task_fig3_probe_validation.png
